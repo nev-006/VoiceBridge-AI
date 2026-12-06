@@ -137,3 +137,20 @@ Developed as a full-stack Generative AI project.
 ---
 
 ⭐ If you find this project interesting, consider giving it a star!
+
+## 📸 Project Screenshots
+
+### Overview Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### AI Voice Assistant
+![Voice Assistant](screenshots/voice-assistant.png)
+
+### Live Interpreter
+![Live Interpreter](screenshots/live-interpreter.png)
+
+### Smart Translator
+![Translator](screenshots/translator.png)
+
+### Voice-to-Action
+![Voice to Action](screenshots/voice-to-action.png)
