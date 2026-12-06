@@ -1,0 +1,262 @@
+/* =========================================================
+   VOICEBRIDGE AI — GLOBAL DESIGN SYSTEM & TOKENS
+   File: frontend/src/index.css
+========================================================= */
+
+:root,
+[data-theme="midnight"] {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f4f6ff;
+  background-color: #050814;
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Surface Palette */
+  --bg-void: #04060f;
+  --bg: #070b18;
+  --bg-elevated: #0c1226;
+  --panel: rgba(15, 21, 43, 0.78);
+  --panel-light: rgba(23, 31, 61, 0.85);
+  --glass-bg: linear-gradient(145deg, rgba(20, 27, 54, 0.78), rgba(9, 13, 28, 0.88));
+  --glass-bg-hover: linear-gradient(145deg, rgba(28, 37, 72, 0.86), rgba(13, 18, 38, 0.92));
+
+  /* Brand & Neon Accents */
+  --purple: #8b5cf6;
+  --purple-bright: #a78bfa;
+  --purple-dark: #5b21b6;
+  --electric-blue: #3b82f6;
+  --cyan: #22d3ee;
+  --cyan-soft: #67e8f9;
+  --emerald: #34d399;
+  --rose: #fb7185;
+  --amber: #fbbf24;
+
+  /* Text Hierarchy */
+  --text: #f4f6ff;
+  --text-secondary: #c4cbe6;
+  --muted: #8b95b8;
+  --text-dim: #5e688c;
+
+  /* Borders & Glows */
+  --border: rgba(148, 163, 255, 0.14);
+  --border-strong: rgba(139, 92, 246, 0.34);
+  --border-cyan: rgba(34, 211, 238, 0.32);
+  --glow-violet: 0 0 32px rgba(139, 92, 246, 0.28);
+  --glow-cyan: 0 0 32px rgba(34, 211, 238, 0.24);
+  --shadow-card: 0 18px 48px rgba(2, 4, 14, 0.48);
+
+  /* Radii & Motion */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="aurora"] {
+  --bg-void: #030912;
+  --bg: #050f1d;
+  --bg-elevated: #0a192e;
+  --purple: #6366f1;
+  --purple-bright: #818cf8;
+  --purple-dark: #4338ca;
+  --electric-blue: #0ea5e9;
+  --cyan: #2dd4bf;
+  --cyan-soft: #5eead4;
+  --border: rgba(56, 189, 248, 0.16);
+  --border-strong: rgba(56, 189, 248, 0.36);
+  --glow-violet: 0 0 32px rgba(99, 102, 241, 0.28);
+  --glow-cyan: 0 0 32px rgba(45, 212, 191, 0.26);
+}
+
+[data-theme="nebula"] {
+  --bg-void: #070512;
+  --bg: #0b081b;
+  --bg-elevated: #140f2d;
+  --purple: #a855f7;
+  --purple-bright: #c084fc;
+  --purple-dark: #7e22ce;
+  --electric-blue: #6366f1;
+  --cyan: #38bdf8;
+  --cyan-soft: #7dd3fc;
+  --border: rgba(192, 132, 252, 0.16);
+  --border-strong: rgba(168, 85, 247, 0.38);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 82% 8%, rgba(139, 92, 246, 0.16), transparent 36%),
+    radial-gradient(circle at 14% 88%, rgba(34, 211, 238, 0.11), transparent 38%),
+    radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.06), transparent 55%),
+    linear-gradient(180deg, var(--bg-void) 0%, var(--bg) 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: #ffffff;
+  background: rgba(139, 92, 246, 0.65);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(6, 9, 20, 0.85);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.55);
+}
+
+/* Global Keyframes */
+@keyframes vbFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vbPulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes vbOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vbOrbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes vbWaveBounce {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes vbFloatParticle {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(8px, -14px, 0);
+    opacity: 0.8;
+  }
+}
+
+@keyframes vbShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
